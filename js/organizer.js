@@ -19,6 +19,28 @@
   }
   let state = load();
   function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch {} }
+
+  /* ---------- Private setup link: santa.html#setup=<base64url JSON> ----------
+     Loads names + rules into this browser without putting them in the public files. */
+  (function loadSetupLink() {
+    const m = location.hash.match(/^#setup=([\w-]+)$/);
+    if (!m) return;
+    history.replaceState(null, "", location.pathname + location.search);
+    let setup;
+    try {
+      const b64 = m[1].replace(/-/g, "+").replace(/_/g, "/");
+      const bytes = Uint8Array.from(atob(b64 + "===".slice((b64.length + 3) % 4)), (c) => c.charCodeAt(0));
+      setup = JSON.parse(new TextDecoder().decode(bytes));
+      if (!Array.isArray(setup.names)) throw 0;
+    } catch { setTimeout(() => toast("That setup link looks broken"), 300); return; }
+    if (state.results && !confirm("Load the guest list from this link? It replaces your current list and clears the previous draw.")) return;
+    state.names = setup.names.map(String);
+    state.rules = (setup.rules || []).map(([a, b, rel]) => ({ a, b, rel: rel || "Other" }));
+    state.results = null;
+    state.stale = false;
+    save();
+    setTimeout(() => toast(`Loaded ${state.names.length} people and ${state.rules.length} rules 🎄`), 300);
+  })();
   function changed() { if (state.results) state.stale = true; save(); render(); }
 
   const sameName = (x, y) => x.toLowerCase() === y.toLowerCase();
