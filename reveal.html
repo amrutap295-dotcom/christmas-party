@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Secret Santa</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="brand" href="index.html">🎄 <span data-bind="shortTitle">Christmas Party</span></a>
+    <nav><a href="index.html" class="btn btn-small btn-ghost">Party details</a></nav>
+  </header>
+
+  <main class="reveal-wrap">
+    <!-- Valid link -->
+    <div class="card reveal-card" id="revealCard" hidden>
+      <p class="eyebrow">🎅 Secret Santa</p>
+      <h1>Hi <span id="giver"></span>!</h1>
+      <p class="muted" id="prompt">Tap the present to find out who you're buying for.</p>
+
+      <button class="gift" id="gift" type="button" aria-label="Open the present">
+        <span class="gift-lid"></span>
+        <span class="gift-box"></span>
+      </button>
+
+      <div class="reveal-result" id="result" hidden>
+        <p class="label">You are Secret Santa for</p>
+        <p class="receiver" id="receiver"></p>
+        <dl class="reveal-facts">
+          <div id="budgetRow"><dt>Budget</dt><dd id="budget"></dd></div>
+          <div id="exchangeRow"><dt>Gift exchange</dt><dd id="exchange"></dd></div>
+        </dl>
+        <p class="shh">🤫 Shh — keep it a secret!</p>
+        <a class="btn" href="index.html">Party details &amp; RSVP</a>
+      </div>
+    </div>
+
+    <!-- Broken / missing link -->
+    <div class="card reveal-card" id="badCard" hidden>
+      <p class="eyebrow">🎅 Secret Santa</p>
+      <h1>Hmm, this link isn't working</h1>
+      <p class="muted">Make sure you opened the full link the organizer sent you — it's a long one! If it still doesn't work, ask them to send it again.</p>
+      <a class="btn" href="index.html">Go to the party page</a>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/santa-core.js"></script>
+  <script>
+  (function () {
+    const { $ } = window.XM;
+    const data = window.SantaCore.decode(location.hash.slice(1));
+    if (!data) { $("#badCard").hidden = false; return; }
+
+    $("#revealCard").hidden = false;
+    $("#giver").textContent = data.g;
+    $("#receiver").textContent = data.r;
+    if (data.b) $("#budget").textContent = data.b; else $("#budgetRow").hidden = true;
+    if (data.x) $("#exchange").textContent = data.x; else $("#exchangeRow").hidden = true;
+
+    function confetti() {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const colors = ["#c8323f", "#e6bd62", "#4fbf7a", "#f6efe2", "#6fb6ff"];
+      const card = $("#revealCard");
+      for (let i = 0; i < 70; i++) {
+        const c = document.createElement("span");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "%";
+        c.style.background = colors[i % colors.length];
+        c.style.animationDuration = 1.6 + Math.random() * 1.8 + "s";
+        c.style.animationDelay = Math.random() * 0.4 + "s";
+        c.style.transform = `rotate(${Math.random() * 360}deg)`;
+        card.appendChild(c);
+        setTimeout(() => c.remove(), 4000);
+      }
+    }
+
+    $("#gift").addEventListener("click", function () {
+      if (this.classList.contains("open")) return;
+      this.classList.add("open");
+      this.setAttribute("aria-label", "Present opened");
+      $("#prompt").hidden = true;
+      setTimeout(() => {
+        this.hidden = true;
+        $("#result").hidden = false;
+        confetti();
+      }, 650);
+    });
+  })();
+  </script>
+</body>
+</html>

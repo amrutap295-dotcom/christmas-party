@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secret Santa Draw</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎅</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="brand" href="index.html">🎄 <span data-bind="shortTitle">Christmas Party</span></a>
+    <nav><a href="index.html" class="btn btn-small btn-ghost">← Party page</a></nav>
+  </header>
+
+  <main class="org-wrap">
+    <header>
+      <p class="eyebrow">Organizer only</p>
+      <h1>Secret Santa draw</h1>
+      <p style="color:var(--muted);max-width:560px;margin:0 auto">Add everyone, say who shouldn't draw whom, then draw. Each person gets a private link — the pairings are hidden inside the links, so even you won't know who has who.</p>
+    </header>
+
+    <!-- 1. People -->
+    <section class="card panel">
+      <h2><span class="n">1</span> Who's taking part?</h2>
+      <p class="sub">Type a name and press Enter. You can paste a list separated by commas or new lines.</p>
+      <form class="add-row" id="addForm">
+        <input type="text" id="nameInput" placeholder="e.g. Grandma Rose" autocomplete="off" aria-label="Participant name">
+        <button class="btn" type="submit">Add</button>
+      </form>
+      <div class="chips" id="chips"></div>
+      <p class="count" id="count"></p>
+    </section>
+
+    <!-- 2. Rules -->
+    <section class="card panel">
+      <h2><span class="n">2</span> Who shouldn't draw each other?</h2>
+      <p class="sub">Husband &amp; wife, brother &amp; sister, whoever had each other last year… Rules work both ways.</p>
+      <form class="rule-form" id="ruleForm">
+        <select id="ruleA" aria-label="First person"></select>
+        <span class="and">and</span>
+        <select id="ruleB" aria-label="Second person"></select>
+        <select id="ruleRel" aria-label="Relationship">
+          <option>Couple</option>
+          <option>Siblings</option>
+          <option>Parent &amp; child</option>
+          <option>Same household</option>
+          <option>Had each other last year</option>
+          <option>Other</option>
+        </select>
+        <button class="btn btn-gold" type="submit">Add rule</button>
+      </form>
+      <ul class="rules" id="rules"></ul>
+      <div class="field" style="margin:18px 0 0">
+        <label class="check"><input type="checkbox" id="noSwaps" checked><span>No two-way swaps <span class="hint">— if Anna gets Ben, Ben won't get Anna</span></span></label>
+      </div>
+    </section>
+
+    <!-- 3. Info -->
+    <section class="card panel">
+      <h2><span class="n">3</span> What goes in everyone's link</h2>
+      <div class="row-2">
+        <div class="field">
+          <label for="budget">Gift budget</label>
+          <input type="text" id="budget">
+        </div>
+        <div class="field">
+          <label for="exchange">Exchange note</label>
+          <input type="text" id="exchange">
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Draw -->
+    <section class="card panel" id="drawPanel">
+      <div class="draw-bar">
+        <h2 style="margin:0"><span class="n">4</span> Draw names</h2>
+        <button class="btn" id="drawBtn" type="button">🎲 Draw names</button>
+      </div>
+      <div id="drawMsg"></div>
+      <div id="resultsWrap" hidden>
+        <p style="margin:18px 0 0;color:var(--muted)">Send each person <b>only their own</b> link. Tap “Copy” or “WhatsApp” next to their name.</p>
+        <ul class="results" id="results"></ul>
+        <div class="btn-row" style="margin-top:16px">
+          <button class="btn btn-ghost btn-small" id="copyAll" type="button">Copy all links (for your records)</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/santa-core.js"></script>
+  <script src="js/organizer.js"></script>
+</body>
+</html>

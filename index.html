@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <meta name="description" content="Christmas party details, location, RSVP and Secret Santa.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="brand" href="#top">🎄 <span data-bind="shortTitle">Christmas Party</span></a>
+    <nav>
+      <a href="#details">Details</a>
+      <a href="#location">Location</a>
+      <a href="#santa">Secret Santa</a>
+      <a href="#rsvp" class="btn btn-small">RSVP</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="lights" aria-hidden="true"></div>
+
+    <!-- Hero -->
+    <section class="hero">
+      <p class="eyebrow" data-bind="hosts"></p>
+      <h1 id="heroTitle"></h1>
+      <p class="lead" data-bind="tagline"></p>
+      <p class="hero-date" id="heroDate"></p>
+      <div id="countdown" class="countdown" aria-live="polite"></div>
+      <div class="hero-actions">
+        <a href="#rsvp" class="btn">RSVP now</a>
+        <a href="#location" class="btn btn-ghost">📍 Where is it?</a>
+      </div>
+    </section>
+
+    <!-- Details -->
+    <section id="details" class="section">
+      <div class="section-head">
+        <p class="eyebrow">The details</p>
+        <h2>Everything you need to know</h2>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <span class="icon">📅</span>
+          <h3>When</h3>
+          <p class="strong" id="whenDate"></p>
+          <p id="whenTime"></p>
+          <div class="links">
+            <a id="gcal" target="_blank" rel="noopener">Google Calendar</a>
+            <button class="linkbtn" id="ics" type="button">Apple / Outlook (.ics)</button>
+          </div>
+        </div>
+        <div class="card">
+          <span class="icon">🏡</span>
+          <h3>Where</h3>
+          <p class="strong" data-bind="venue.name"></p>
+          <p data-bind="venue.address"></p>
+          <div class="links"><a href="#location">See map &amp; directions</a></div>
+        </div>
+        <div class="card">
+          <span class="icon">🧣</span>
+          <h3>Dress code</h3>
+          <p data-bind="dressCode"></p>
+        </div>
+        <div class="card">
+          <span class="icon">🎁</span>
+          <h3>Bring</h3>
+          <p data-bind="bring"></p>
+        </div>
+      </div>
+
+      <div class="card schedule" id="scheduleCard">
+        <h3>How the evening goes</h3>
+        <ol id="schedule"></ol>
+      </div>
+    </section>
+
+    <!-- Location -->
+    <section id="location" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Location</p>
+        <h2>Finding your way</h2>
+      </div>
+      <div class="loc-grid">
+        <div class="map"><iframe id="map" title="Map to the party" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <div class="card loc-info">
+          <h3 data-bind="venue.name"></h3>
+          <p class="addr" data-bind="venue.address"></p>
+          <ul id="venueNotes"></ul>
+          <div class="btn-row">
+            <a id="directions" class="btn" target="_blank" rel="noopener">Get directions</a>
+            <button id="copyAddr" class="btn btn-ghost" type="button">Copy address</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Secret Santa -->
+    <section id="santa" class="section">
+      <div class="santa-band">
+        <p class="eyebrow">🎅 Secret Santa</p>
+        <h2>One name. One gift. Total secrecy.</h2>
+        <p style="color:var(--muted);max-width:620px">Everyone draws one person to buy a gift for. The draw makes sure nobody gets themselves — or their partner or sibling.</p>
+        <div class="steps">
+          <div class="step"><h3>Get your private link</h3><p>The organizer sends each person their own link by message.</p></div>
+          <div class="step"><h3>Open your present</h3><p>Tap the gift on your page to reveal who you're shopping for.</p></div>
+          <div class="step"><h3>Shop &amp; keep quiet</h3><p>Wrap it, add their name, and bring it to the party. 🤫</p></div>
+        </div>
+        <div class="pills">
+          <span class="pill">💰 Budget <b data-bind="secretSanta.budget"></b></span>
+          <span class="pill">🔒 Couples &amp; siblings won't draw each other</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- RSVP -->
+    <section id="rsvp" class="section">
+      <div class="section-head">
+        <p class="eyebrow">RSVP</p>
+        <h2>Will you join us?</h2>
+        <p id="rsvpDeadline"></p>
+      </div>
+      <form id="rsvpForm" class="card form-card" novalidate>
+        <div class="field">
+          <label for="guestName">Your name</label>
+          <input id="guestName" name="guestName" type="text" autocomplete="name" required placeholder="e.g. Anna Smith">
+        </div>
+        <div class="field">
+          <span class="label">Are you coming?</span>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="attending" value="Yes" checked><span>🎉 Yes!</span></label>
+            <label class="choice"><input type="radio" name="attending" value="Maybe"><span>🤔 Maybe</span></label>
+            <label class="choice"><input type="radio" name="attending" value="No"><span>😢 Can't make it</span></label>
+          </div>
+        </div>
+        <div id="comingFields">
+          <div class="row-2">
+            <div class="field">
+              <label for="guests">How many people? <span class="hint">(including you)</span></label>
+              <input id="guests" name="guests" type="number" min="1" max="20" value="1" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="diet">Dietary needs <span class="hint">(optional)</span></label>
+              <input id="diet" name="diet" type="text" placeholder="Vegetarian, nut allergy…">
+            </div>
+          </div>
+          <div class="field">
+            <label class="check"><input type="checkbox" name="santa" id="santaIn" checked><span>Count me in for Secret Santa 🎅</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="message">Message for the hosts <span class="hint">(optional)</span></label>
+          <textarea id="message" name="message" placeholder="Can't wait! I'll bring dessert."></textarea>
+        </div>
+        <button class="btn" type="submit" id="rsvpBtn">Send RSVP</button>
+        <div id="rsvpStatus" class="form-status" role="status"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made with 🎄 and too much hot chocolate.</p>
+    <p><a href="santa.html">Organizer: run the Secret Santa draw →</a></p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
