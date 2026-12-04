@@ -41,6 +41,10 @@ window.PARTY = {
     budget: "Flexible — whatever feels right",
     exchange: "Bring your wrapped gift (with the name tag on!) to the party. We'll open them together.",
 
+    // Fix a name after links were sent: old name → new name.
+    // Links already sent keep their match; pages just show the new name.
+    renames: { "Jaideep": "Jaydeep" },
+
     // Leave empty: names and rules are typed on the draw page and stay private in your browser.
     participants: [],
 

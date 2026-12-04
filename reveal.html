@@ -61,9 +61,12 @@
     const data = window.SantaCore.decode(location.hash.slice(1));
     if (!data) { $("#badCard").hidden = false; return; }
 
+    const renames = (window.PARTY.secretSanta || {}).renames || {};
+    const rn = (n) => renames[n] || n;
+
     $("#revealCard").hidden = false;
-    $("#giver").textContent = data.g;
-    $("#receiver").textContent = data.r;
+    $("#giver").textContent = rn(data.g);
+    $("#receiver").textContent = rn(data.r);
     if (data.b) $("#budget").textContent = data.b; else $("#budgetRow").hidden = true;
     if (data.x) $("#exchange").textContent = data.x; else $("#exchangeRow").hidden = true;
 

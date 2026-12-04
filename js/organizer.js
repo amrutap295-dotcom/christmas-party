@@ -41,6 +41,19 @@
     save();
     setTimeout(() => toast(`Loaded ${state.names.length} people and ${state.rules.length} rules 🎄`), 300);
   })();
+
+  /* ---------- Renames from config (old → new) ----------
+     Updates the saved list in place without touching the draw: links already
+     sent still decode to the old name, and reveal.html shows the new one. */
+  (function applyRenames() {
+    const map = S.renames || {};
+    let touched = false;
+    const fix = (n) => { const m = map[n]; if (m && m !== n) { touched = true; return m; } return n; };
+    state.names = state.names.map(fix);
+    state.rules.forEach((r) => { r.a = fix(r.a); r.b = fix(r.b); });
+    (state.results || []).forEach((r) => { r.giver = fix(r.giver); });
+    if (touched) save();
+  })();
   function changed() { if (state.results) state.stale = true; save(); render(); }
 
   const sameName = (x, y) => x.toLowerCase() === y.toLowerCase();
