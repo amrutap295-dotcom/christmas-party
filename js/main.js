@@ -122,7 +122,8 @@
       message: form.message.value.trim()
     };
     const lines = [
-      `🎄 RSVP — ${P.title}`,
+      // No emoji here: WhatsApp Desktop garbles emoji passed in via wa.me links
+      `*RSVP: ${P.title}*`,
       `Name: ${data.name}`,
       `Coming: ${data.attending}`,
       coming && `Guests: ${data.guests}`,

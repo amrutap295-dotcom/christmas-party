@@ -120,7 +120,8 @@
   });
 
   function messageFor(r) {
-    return `Hi ${r.giver}! 🎅 Your Secret Santa name for ${P.title} is ready.\n\nOpen your private link (don't share it with anyone!):\n${r.url}`;
+    // No emoji here: WhatsApp Desktop garbles emoji passed in via wa.me links
+    return `Hi ${r.giver}! Your *Secret Santa* name for ${P.title} is ready.\n\nOpen your private link (don't share it with anyone!):\n${r.url}`;
   }
 
   $("#results").addEventListener("click", async (e) => {
